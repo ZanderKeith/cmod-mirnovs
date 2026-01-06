@@ -9,7 +9,7 @@ from cmod_mirnovs.cmod import (
     retrieve_dataset,
     MIN_SHOT,
     MAX_SHOT,
-    IPMAX,
+    IP_MAX,
     PULSE_LENGTH,
     SUMMARY_TABLE,
 )
@@ -22,7 +22,7 @@ class Main:
         min_shot: int = MIN_SHOT,
         max_shot: int = MAX_SHOT,
         max_num_shots: int = None,
-        ip_max: float = IPMAX,
+        ip_max: float = IP_MAX,
         pulse_length: float = PULSE_LENGTH,
         ds_dir: str = "./output",
         ds_name: str = "cmod_mirnovs",
@@ -63,8 +63,7 @@ class Main:
         if self.max_num_shots is not None:
             shotlist = shotlist[: self.max_num_shots]
             logger.info(
-                "Truncated shotlist to max_num_shots={max_num_shots}",
-                max_num_shots=self.max_num_shots,
+                f"Truncated shotlist to {self.max_num_shots}",
             )
 
         retrieve_dataset(
@@ -86,7 +85,7 @@ class Main:
     def fft_10kHz(self):
         retrieval_settings = RetrievalSettings(
             run_methods=["get_all_mirnov_ffts"],
-            time_setting="tmdb_10kHz",
+            time_setting="mirnov",
             only_requested_columns=False,
         )
         logger.info("Initializing FFT 10kHz retrieval")
