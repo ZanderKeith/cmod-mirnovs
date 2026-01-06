@@ -5,7 +5,9 @@ description = "Quick CLI for getting Mirnov data from C-Mod"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "disruption-py",
+    "disruption_py",
+    "fire>=0.7.1",
+    "loguru>=0.7.3",
     "pre-commit>=4.5.1",
 ]
 
@@ -26,7 +28,7 @@ dev = [
 profile = "black"
 
 [tool.uv.sources]
-disruption-py = { path = "submodules/disruption-py", editable = true }
+disruption_py = { path = "submodules/disruption-py", editable = true }
 
 [build-system]
 build-backend = "hatchling.build"
