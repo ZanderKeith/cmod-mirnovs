@@ -1,6 +1,5 @@
 import os
 
-import fire
 from loguru import logger
 
 from disruption_py.settings import RetrievalSettings
@@ -26,6 +25,7 @@ class Main:
         pulse_length: float = PULSE_LENGTH,
         ds_dir: str = "./output",
         ds_name: str = "cmod_mirnovs",
+        clean: bool = False,
     ):
         self.min_shot = min_shot
         self.max_shot = max_shot
@@ -34,6 +34,12 @@ class Main:
         self.pulse_length = pulse_length
         self.ds_dir = ds_dir
         self.ds_name = ds_name
+
+        if clean:
+            ds_path = os.path.join(self.ds_dir, f"{self.ds_name}.nc")
+            if os.path.exists(ds_path):
+                os.remove(ds_path)
+                logger.info("Removed existing dataset at {ds_path}", ds_path=ds_path)
 
         logger.info(
             "Initialized with min_shot={min_shot}, max_shot={max_shot}, max_num_shots={max_num_shots}, ip_max={ip_max}, pulse_length={pulse_length}, ds_dir='{ds_dir}', ds_name='{ds_name}'",
@@ -91,6 +97,21 @@ class Main:
         logger.info("Initializing FFT 10kHz retrieval")
         self._execute(retrieval_settings)
 
+    def jacob_ip(self):
+        retrieval_settings = RetrievalSettings(
+            run_columns=["ip", "p_oh"],
+            time_setting="tmdb",
+            only_requested_columns=False,
+        )
+        logger.info("Initializing Jacob IP retrieval")
+        self._execute(retrieval_settings)
+
 
 if __name__ == "__main__":
-    fire.Fire(Main)
+    # fire.Fire(Main)
+    main = Main(
+        max_num_shots=1,
+        clean=True,
+    )
+    main.jacob_ip()
+    pass
